@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملخص هندسة الحواسيب | Computer Architecture Summary</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- شريط التنقل العلوي -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-microchip"></i>
+                <span>ملخص هندسة الحواسيب</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="active"><i class="fas fa-home"></i> الرئيسية</a>
+                <button id="themeToggle" class="theme-btn"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- رأس الصفحة الرئيسية -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>🏛️ هندسة الحواسيب</h1>
+            <h2>Computer Architecture</h2>
+            <p>ملخص شامل لمادة هندسة الحواسيب - التنظيم الداخلي للحاسوب، المعالجات، الذواكر، ومعمارية MIPS</p>
+            <div class="hero-stats">
+                <div class="stat"><i class="fas fa-book"></i> 4 فصول مكتملة</div>
+                <div class="stat"><i class="fas fa-chart-line"></i> + فصلين قادمين</div>
+                <div class="stat"><i class="fas fa-microchip"></i> MIPS R3000</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم الفصول الرئيسية -->
+    <main class="chapters-container">
+        <div class="section-title">
+            <h2><i class="fas fa-layer-group"></i> محتوى المادة</h2>
+            <p>اختر الفصل الذي تريد مراجعته</p>
+        </div>
+
+        <div class="chapters-grid">
+            <!-- الفصل الأول -->
+            <div class="chapter-card" data-chapter="1">
+                <div class="card-icon">
+                    <i class="fas fa-desktop"></i>
+                </div>
+                <div class="card-badge">الفصل الأول</div>
+                <h3>التنظيم العام للحاسوب</h3>
+                <p class="card-desc">تاريخ الحواسيب، نماذج فون نيومان وهارفارد، المكونات الأساسية، اللوحة الأم، الذواكر، والحافلات.</p>
+                <div class="card-topics">
+                    <span>📜 الأجيال</span>
+                    <span>🏛️ فون نيومان</span>
+                    <span>🔌 الحافلات</span>
+                </div>
+                <a href="chapter1.html" class="card-btn">اقرأ الملخص <i class="fas fa-arrow-left"></i></a>
+            </div>
+
+            <!-- الفصل الثاني -->
+            <div class="chapter-card" data-chapter="2">
+                <div class="card-icon">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <div class="card-badge">الفصل الثاني</div>
+                <h3>البنيـة الداخلية للمعالج</h3>
+                <p class="card-desc">المسجلات، دورة تنفيذ التعليمات، لغة الآلة والتجميع، طرق العنونة، CISC vs RISC، وحدة التحكم.</p>
+                <div class="card-topics">
+                    <span>📝 المسجلات</span>
+                    <span>⚙️ دورة التنفيذ</span>
+                    <span>🎯 CISC/RISC</span>
+                </div>
+                <a href="chapter2.html" class="card-btn">اقرأ الملخص <i class="fas fa-arrow-left"></i></a>
+            </div>
+
+            <!-- الفصل الثالث -->
+            <div class="chapter-card" data-chapter="3">
+                <div class="card-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="card-badge">الفصل الثالث</div>
+                <h3>دراسة حالة: MIPS R3000</h3>
+                <p class="card-desc">معمارية MIPS، المسجلات الظاهرية، تنسيقات التعليمات (R, I, J)، لغة التجميع، المكدس، المقاطعات والاستثناءات.</p>
+                <div class="card-topics">
+                    <span>🔢 MIPS</span>
+                    <span>📋 تنسيقات R/I/J</span>
+                    <span>📚 المكدس</span>
+                </div>
+                <a href="chapter3.html" class="card-btn">اقرأ الملخص <i class="fas fa-arrow-left"></i></a>
+            </div>
+
+            <!-- الفصل الرابع -->
+            <div class="chapter-card" data-chapter="4">
+                <div class="card-icon">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <div class="card-badge">الفصل الرابع</div>
+                <h3>معالجات 32 بت و 64 بت</h3>
+                <p class="card-desc">الفرق بين 32 و 64 بت، سعة الذاكرة، SIMD، SSE، AVX، خط الأنابيب (Pipeline)، المخاطر وتحسين الأداء.</p>
+                <div class="card-topics">
+                    <span>💾 32/64 بت</span>
+                    <span>⚡ SIMD</span>
+                    <span>🔀 Pipeline</span>
+                </div>
+                <a href="chapter4.html" class="card-btn">اقرأ الملخص <i class="fas fa-arrow-left"></i></a>
+            </div>
+
+            <!-- الفصل الخامس - مكان محجوز -->
+            <div class="chapter-card coming-soon" data-chapter="5">
+                <div class="card-icon">
+                    <i class="fas fa-hourglass-half"></i>
+                </div>
+                <div class="card-badge">قريباً</div>
+                <h3>الفصل الخامس</h3>
+                <p class="card-desc">سيتم إضافة محتوى الفصل الخامس قريباً. تابع التحديثات!</p>
+                <div class="card-topics">
+                    <span>⏳ قيد الإعداد</span>
+                    <span>📅 قريباً</span>
+                </div>
+                <button class="card-btn disabled" disabled><i class="fas fa-clock"></i> قريباً</button>
+            </div>
+
+            <!-- الفصل السادس - مكان محجوز -->
+            <div class="chapter-card coming-soon" data-chapter="6">
+                <div class="card-icon">
+                    <i class="fas fa-hourglass-half"></i>
+                </div>
+                <div class="card-badge">قريباً</div>
+                <h3>الفصل السادس</h3>
+                <p class="card-desc">سيتم إضافة محتوى الفصل السادس قريباً. تابع التحديثات!</p>
+                <div class="card-topics">
+                    <span>⏳ قيد الإعداد</span>
+                    <span>📅 قريباً</span>
+                </div>
+                <button class="card-btn disabled" disabled><i class="fas fa-clock"></i> قريباً</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- قسم إحصائيات سريعة -->
+    <section class="quick-stats">
+        <div class="stats-container">
+            <div class="stat-box">
+                <i class="fas fa-file-alt"></i>
+                <h3>4</h3>
+                <p>فصول مكتملة</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-code"></i>
+                <h3>57+</h3>
+                <p>تعليمة MIPS</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-database"></i>
+                <h3>2³²</h3>
+                <p>سعة عنوان 32 بت</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-clock"></i>
+                <h3>Pipeline</h3>
+                <p>معمارية متقدمة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-microchip"></i> هندسة الحواسيب</h3>
+                <p>ملخص شامل لمادة هندسة الحواسيب - Computer Architecture<br>إعداد بناءً على المحتوى التعليمي الأكاديمي</p>
+            </div>
+            <div class="footer-section">
+                <h4>الفصول المتاحة</h4>
+                <ul>
+                    <li><a href="chapter1.html">التنظيم العام للحاسوب</a></li>
+                    <li><a href="chapter2.html">البنية الداخلية للمعالج</a></li>
+                    <li><a href="chapter3.html">دراسة حالة: MIPS R3000</a></li>
+                    <li><a href="chapter4.html">معالجات 32 و 64 بت</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>قريباً</h4>
+                <ul>
+                    <li><span class="soon">الفصل الخامس</span></li>
+                    <li><span class="soon">الفصل السادس</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>ملخص هندسة الحواسيب | Computer Architecture Summary</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفصل الأول | التنظيم العام للحاسوب - هندسة الحواسيب</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- شريط التنقل العلوي -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-microchip"></i>
+                <span>ملخص هندسة الحواسيب</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                <a href="chapter1.html" class="active"><i class="fas fa-desktop"></i> الفصل 1</a>
+                <a href="chapter2.html"><i class="fas fa-microchip"></i> الفصل 2</a>
+                <a href="chapter3.html"><i class="fas fa-chart-line"></i> الفصل 3</a>
+                <a href="chapter4.html"><i class="fas fa-tachometer-alt"></i> الفصل 4</a>
+                <button id="themeToggle" class="theme-btn"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- رأس الفصل -->
+    <header class="chapter-hero">
+        <h1>الفصل الأول: التنظيم العام للحاسوب</h1>
+        <p>General Organization of Computers</p>
+        <p>تعريف الحاسوب، تاريخه، مكوناته الأساسية، ونماذج الهندسة المعمارية</p>
+    </header>
+
+    <!-- محتوى الفصل -->
+    <main class="chapter-content">
+        <!-- جدول المصطلحات -->
+        <div class="chapter-section">
+            <h2><i class="fas fa-language"></i> المصطلحات الأساسية | Key Terms</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>المصطلح (العربية)</th><th>المصطلح (English)</th><th>الشرح</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>حاسوب</td><td>Computer</td><td>آلة إلكترونية قابلة للبرمجة تقوم بمعالجة المعلومات المشفرة رقمياً</td></tr>
+                        <tr><td>معالج</td><td>Processor / CPU</td><td>وحدة المعالجة المركزية، "دماغ" الحاسوب المسؤول عن تنفيذ التعليمات</td></tr>
+                        <tr><td>ذاكرة الوصول العشوائي</td><td>RAM</td><td>ذاكرة مؤقتة سريعة تفقد محتواها عند انقطاع الكهرباء</td></tr>
+                        <tr><td>ذاكرة القراءة فقط</td><td>ROM</td><td>ذاكرة دائمة لا تفقد محتواها، تستخدم لتخزين BIOS</td></tr>
+                        <tr><td>ناقل</td><td>Bus</td><td>مجموعة من الأسلاك تنقل البيانات والعناوين وإشارات التحكم</td></tr>
+                        <tr><td>معمارية فون نيومان</td><td>Von Neumann Architecture</td><td>نموذج حيث تخزن البرامج والبيانات في نفس الذاكرة</td></tr>
+                        <tr><td>معمارية هارفارد</td><td>Harvard Architecture</td><td>نموذج حيث تفصل ذاكرة البرامج عن ذاكرة البيانات</td></tr>
+                        <tr><td>اللوحة الأم</td><td>Motherboard</td><td>اللوحة الرئيسية التي تربط جميع مكونات الحاسوب</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 1. تعريف الحاسوب -->
+        <div class="chapter-section">
+            <h2><i class="fas fa-info-circle"></i> 1. تعريف الحاسوب | Computer Definition</h2>
+            <div class="info-card">
+                <i class="fas fa-microchip"></i>
+                <strong>Computer / Ordinateur / حاسوب:</strong>
+                <p>هو آلة إلكترونية قابلة للبرمجة، تقوم بمعالجة المعلومات المشفرة رقمياً (على شكل 0 و 1)، وتنفيذ التعليمات المخزنة في الذاكرة.</p>
+                <p><strong>Computer:</strong> A programmable electronic machine that processes information encoded in digital form and executes instructions stored in memory.</p>
+            </div>
+            <p>كلمة <strong>"Informatique"</strong> (علوم الحاسوب) هي كلمة فرنسية مشتقة من <strong>Information + Automatique</strong>، أي المعالجة الآلية للمعلومات. بينما كلمة <strong>"Computer"</strong> تعني "آلة حاسبة".</p>
+            <div class="info-card">
+                <i class="fas fa-question-circle"></i>
+                <strong>وظائف الحاسوب الأساسية (Functions of a Computer):</strong>
+                <ul>
+                    <li><strong>Acquérir (Acquisition):</strong> الحصول على المعلومات من الخارج (الإدخال)</li>
+                    <li><strong>Stocker (Storage):</strong> تخزين هذه المعلومات في الذاكرة</li>
+                    <li><strong>Traiter (Processing):</strong> معالجة المعلومات (عمليات حسابية ومنطقية)</li>
+                    <li><strong>Restituer (Output):</strong> إعادة المعلومات إلى الخارج (الإخراج)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 2. أجيال الحاسوب -->
+        <div class="chapter-section">
+            <h2><i class="fas fa-history"></i> 2. أجيال الحاسوب | Computer Generations</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>الجيل</th><th>الفترة</th><th>التقنية المستخدمة</th><th>مثال</th></tr></thead>
+                    <tbody>
+                        <tr><td>الأول (1st Gen)</td><td>1945-1955</td><td>الصمامات المفرغة (Vacuum Tubes)</td><td>ENIAC</td></tr>
+                        <tr><td>الثاني (2nd Gen)</td><td>1955-1965</td><td>الترانزستورات (Transistors)</td><td>-</td></tr>
+                        <tr><td>الثالث (3rd Gen)</td><td>1965-1980</td><td>الدوائر المتكاملة (Integrated Circuits)</td><td>Minicomputers</td></tr>
+                        <tr><td>الرابع (4th Gen)</td><td>1980-الآن</td><td>المعالجات الدقيقة (Microprocessors)</td><td>Microcomputers, PCs</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-lightbulb"></i>
+                <strong>ملاحظة مهمة:</strong> حاسوب <strong>ENIAC</strong> (Electronic Numerical Integrator and Computer) هو أول حاسوب إلكتروني للأغراض العامة، كان بحجم غرفة كبيرة ويستخدم الصمامات المفرغة.
+            </div>
+        </div>
+
+        <!-- 3. المكونات الأساسية -->
+        <div class="chapter-section">
+            <h2><i class="fas fa-puzzle-piece"></i> 3. المكونات الأساسية للحاسوب | Basic Components</h2>
+            <p>يتكون الحاسوب من <strong>ثلاثة مكونات رئيسية</strong> متصلة عبر <strong>النواقل (Buses)</strong>:</p>
+            <ul>
+                <li><strong>المعالج (Processor / CPU):</strong> ينقسم إلى وحدة التحكم (CU) ووحدة الحساب والمنطق (ALU)</li>
+                <li><strong>الذاكرة (Memory):</strong> لتخزين البيانات والتعليمات</li>
+                <li><strong>وحدات الإدخال/الإخراج (I/O Devices):</strong> للتواصل مع العالم الخارجي (لوحة مفاتيح، شاشة، طابعة...)</li>
+            </ul>
+            <div class="info-card">
+                <i class="fas fa-motherboard"></i>
+                <strong>اللوحة الأم (Motherboard):</strong>
+                <p>هي اللوحة الرئيسية التي تحتوي على المعالج، الذاكرة، الشرائح (Chipset)، ومنافذ التوصيل. كل المعلومات التي تمر بين المكونات تمر عبر اللوحة الأم.</p>
+                <ul>
+                    <li><strong>Chipset:</strong> مجموعة دوائر متكاملة تدير تدفق البيانات بين المعالج والذاكرة والأجهزة الطرفية.</li>
+                    <li><strong>BIOS:</strong> برنامج مخزن في ROM يقوم بتشغيل الحاسوب واختبار المكونات عند البدء.</li>
+                    <li><strong>CMOS:</strong> ذاكرة تحفظ إعدادات BIOS (التاريخ، الوقت، تكوين الأقراص).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 4. المعماريات -->
+        <div class="chapter-section">
+            <h2><i class="fas fa-project-diagram"></i> 4. نماذج الهندسة المعمارية | Computer Architectures</h2>
+            
+            <h3>أ. معمارية فون نيومان | Von Neumann Architecture</h3>
+            <p><strong>المبدأ:</strong> تخزن <strong>البرامج والبيانات في نفس الذاكرة</strong> ويتم إدارتها بواسطة نفس نظام المعالجة. اقترحها العالم <strong>John Von Neumann</strong> عام 1946 في مشروع EDVAC.</p>
+            <ul>
+                <li>ذاكرة واحدة للبرامج والبيانات</li>
+                <li>المعالج يتكون من: وحدة التحكم (CU) + وحدة الحساب والمنطق (ALU)</li>
+                <li>يحتاج إلى <strong>دورتين ساعة (Clock Cycles)</strong> لتنفيذ تعليمة واحدة (الأولى لقراءة التعليمات، الثانية لقراءة البيانات)</li>
+            </ul>
+            
+            <h3>ب. معمارية هارفارد | Harvard Architecture</h3>
+            <p><strong>المبدأ:</strong> تفصل <strong>ذاكرة البرامج عن ذاكرة البيانات</strong>، ولكل منهما ناقل خاص بها.</p>
+            <ul>
+                <li>ذاكرتان منفصلتان (برامج + بيانات)</li>
+                <li>يحتاج إلى <strong>دورة ساعة واحدة</strong> لتنفيذ تعليمة (يمكن قراءة تعليمة وبيانات في نفس الوقت)</li>
+                <li>تستخدم في الأنظمة المتخصصة مثل معالجة الإشارات الرقمية (DSP) والمتحكمات الدقيقة (Microcontrollers)</li>
+            </ul>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>المقارنة</th><th>Von Neumann</th><th>Harvard</th></tr></thead>
+                    <tbody>
+                        <tr><td>الذاكرة</td><td>واحدة للبرامج والبيانات</td><td>منفصلة (برامج / بيانات)</td></tr>
+                        <tr><td>النواقل</td><td>ناقل واحد للعنوان والبيانات</td><td>نواقل منفصلة</td></tr>
+                        <tr><td>دورات الساعة</td><td>دورتين لتعليمة</td><td>دورة واحدة لتعليمة</td></tr>
+                        <tr><td>الاستخدام</td><td>معظم الحواسيب الحديثة</td><td>DSP، متحكمات، أنظمة مدمجة</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 5. النواقل -->
+        <div class="chapter-section">
+            <h2><i class="fas fa-charging-station"></i> 5. النواقل | Buses</h2>
+            <p><strong>الناقل (Bus)</strong> هو مجموعة من الأسلاك الكهربائية التي تربط المكونات وتسمح بنقل المعلومات. هناك ثلاثة أنواع رئيسية:</p>
+            <ul>
+                <li><strong>ناقل البيانات (Data Bus):</strong> <i class="fas fa-arrows-alt-h"></i> ثنائي الاتجاه، ينقل البيانات بين المعالج والذاكرة والأجهزة. عرضه يحدد قدرة المعالج (32 أو 64 بت).</li>
+                <li><strong>ناقل العنوان (Address Bus):</strong> <i class="fas fa-arrow-left"></i> أحادي الاتجاه، ينقل عناوين الذاكرة. عرضه يحدد المساحة القابلة للعنونة (2ⁿ موقع).</li>
+                <li><strong>ناقل التحكم (Control Bus):</strong> <i class="fas fa-tasks"></i> ينقل إشارات التحكم (قراءة/كتابة، مقاطعة، تزامن).</li>
+            </ul>
+            <div class="info-card">
+                <i class="fas fa-calculator"></i>
+                <strong>حساب سعة الذاكرة القابلة للعنونة:</strong>
+                <p>إذا كان عرض ناقل العنوان = <strong>n</strong> بت، فإن عدد المواقع القابلة للعنونة = <strong>2ⁿ</strong>.</p>
+                <p><strong>مثال:</strong> ناقل عنوان 16 بت → 2¹⁶ = 65536 موقع (64 كيلوبايت). ناقل عنوان 32 بت → 2³² = 4 جيجابايت.</p>
+            </div>
+        </div>
+
+        <!-- 6. أنواع الذواكر -->
+        <div class="chapter-section">
+            <h2><i class="fas fa-memory"></i> 6. أنواع الذواكر | Memory Types</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>النوع</th><th>الوصف</th><th>الخصائص</th></tr></thead>
+                    <tbody>
+                        <tr><td>RAM (Random Access Memory)</td><td>ذاكرة وصول عشوائي</td><td>متطايرة (تفقد البيانات عند انقطاع الكهرباء)، سريعة، للبيانات المؤقتة</td></tr>
+                        <tr><td>SRAM</td><td>ذاكرة ساكنة</td><td>سريعة جداً، مكلفة، تستخدم في Cache</td></tr>
+                        <tr><td>DRAM</td><td>ذاكرة ديناميكية</td><td>أبطأ من SRAM، أرخص، تحتاج تحديث دوري، تستخدم كذاكرة رئيسية</td></tr>
+                        <tr><td>ROM</td><td>ذاكرة قراءة فقط</td><td>دائمة، غير متطايرة، تخزن BIOS والبرامج الثابتة</td></tr>
+                        <tr><td>Flash</td><td>ذاكرة وميضية</td><td>غير متطايرة، قابلة للكتابة والقراءة، تستخدم في USB و SSD</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- قسم التمارين -->
+        <div class="exercises-section" style="margin: 3rem 0;">
+            <h2 style="color: var(--primary-color); border-bottom: 2px solid var(--primary-color); padding-bottom: 0.5rem;"><i class="fas fa-tasks"></i> تمارين الفصل الأول</h2>
+        </div>
+
+        <!-- التمرين 1 - من GT1 (نظري) مع حل مباشر -->
+        <div class="chapter-section">
+            <h3><i class="fas fa-question-circle"></i> التمرين 1: أسئلة نظرية (من GT1)</h3>
+            <p><strong>1. ما هي المكونات الرئيسية للحاسوب؟</strong><br>
+            <strong>2. من أين أتت كلمة "Informatique"؟</strong><br>
+            <strong>3. ما هو نظام المعلومات (Information System)؟</strong><br>
+            <strong>4. ما هي وظائف الحاسوب الأساسية؟</strong><br>
+            <strong>5. ما هو البت (Bit) وما القيم التي يمكن أن يأخذها؟</strong></p>
+            
+            <button class="card-btn" onclick="toggleSolution('solution1')" style="margin-top: 1rem;"><i class="fas fa-eye"></i> إظهار الحل</button>
+            <div id="solution1" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: 8px;">
+                <p><strong>الحل:</strong></p>
+                <ol>
+                    <li>المكونات الرئيسية: المعالج (CPU)، الذاكرة (Memory)، وحدات الإدخال/الإخراج (I/O Devices).</li>
+                    <li>كلمة "Informatique" مشتقة من "Information" + "Automatique"، أي المعالجة الآلية للمعلومات. صيغت عام 1955 من قبل شركة IBM.</li>
+                    <li>نظام المعلومات هو مجموعة من المكونات البرمجية والمادية تعمل معاً لتنفيذ تطبيق أو أكثر.</li>
+                    <li>وظائف الحاسوب: Acquisition (الحصول على المعلومات)، Storage (التخزين)، Processing (المعالجة)، Restitution (الإخراج).</li>
+                    <li>البت هو أصغر وحدة تخزين في الحاسوب، يأخذ قيمتين: 0 أو 1.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- التمرين 2 - من GT2 (مفاهيم) مع حل مباشر -->
+        <div class="chapter-section">
+            <h3><i class="fas fa-puzzle-piece"></i> التمرين 2: طابق المفهوم مع التعريف (من GT2)</h3>
+            <p><strong>المفاهيم:</strong> Cache, Register, Transistor, Motherboard, Clock, RAM, Integrated Circuit, ROM, Bus, Parallel Port, Form Factor, CPU.</p>
+            <p><strong>التعاريف:</strong> 1. ذاكرة فائقة السرعة قريبة من المعالج، 2. ذاكرة صغيرة داخل المعالج، 3. مفتاح إلكتروني، 4. اللوحة الرئيسية، 5. بلورة كوارتز، 6. ذاكرة متطايرة، 7. دوائر محفورة على رقاقة سيليكون، 8. ذاكرة للقراءة فقط، 9. مجموعة أسلاك للنقل، 10. منفذ ينقل 8 بت في وقت واحد، 11. قياس لوحات الأم، 12. وحدة المعالجة المركزية.</p>
+            
+            <button class="card-btn" onclick="toggleSolution('solution2')" style="margin-top: 1rem;"><i class="fas fa-eye"></i> إظهار الحل</button>
+            <div id="solution2" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: 8px;">
+                <p><strong>الحل:</strong></p>
+                <ul>
+                    <li>1 → Cache (k)</li><li>2 → Register (f)</li><li>3 → Transistor (g)</li><li>4 → Motherboard (j)</li>
+                    <li>5 → Clock (m)</li><li>6 → RAM (d)</li><li>7 → Integrated Circuit (c)</li><li>8 → ROM (l)</li>
+                    <li>9 → Bus (i)</li><li>10 → Parallel Port (e)</li><li>11 → Form Factor (a)</li><li>12 → CPU (b)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- التمرين 3 - من GT2 (حسابات ناقل) مع حل مباشر -->
+        <div class="chapter-section">
+            <h3><i class="fas fa-calculator"></i> التمرين 3: حساب معدل نقل الناقل (من GT2)</h3>
+            <p>احسب معدل النقل (Transfer Rate) للنواقل التالية معطاة بالجدول:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>نوع الذاكرة</th><th>عرض الناقل (bits)</th><th>التردد (MHz)</th><th>معدل النقل (MB/s)</th></tr></thead>
+                    <tbody>
+                        <tr><td>DRAM</td><td>32</td><td>66</td><td>?</td></tr>
+                        <tr><td>SDRAM</td><td>64</td><td>66</td><td>?</td></tr>
+                        <tr><td>SDRAM PC100</td><td>64</td><td>100</td><td>?</td></tr>
+                        <tr><td>DDR SDRAM PC2100</td><td>64</td><td>133</td><td>?</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><strong>ملاحظة:</strong> معدل النقل = (عرض الناقل / 8) × التردد (لـ SDRAM) أو × 2 لـ DDR.</p>
+            
+            <button class="card-btn" onclick="toggleSolution('solution3')" style="margin-top: 1rem;"><i class="fas fa-eye"></i> إظهار الحل</button>
+            <div id="solution3" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: 8px;">
+                <p><strong>الحل:</strong></p>
+                <ul>
+                    <li>DRAM (32-bit, 66MHz): (32/8) × 66 = 4 × 66 = <strong>264 MB/s</strong></li>
+                    <li>SDRAM (64-bit, 66MHz): (64/8) × 66 = 8 × 66 = <strong>528 MB/s</strong></li>
+                    <li>SDRAM PC100 (64-bit, 100MHz): 8 × 100 = <strong>800 MB/s</strong></li>
+                    <li>DDR SDRAM PC2100 (64-bit, 133MHz): 8 × 133 × 2 = <strong>2128 MB/s ≈ 2.1 GB/s</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- التمرين 4 - من GT2 (سعة الذاكرة) -->
+        <div class="chapter-section">
+            <h3><i class="fas fa-database"></i> التمرين 4: حساب سعة الذاكرة (من GT2)</h3>
+            <p><strong>1.</strong> ناقل عنوان processor هو 16 بت. ما هي سعة العنونة الإجمالية؟</p>
+            <p><strong>2.</strong> ذاكرة حجمها 32 MB وتخزن كلمات 32-bit. كم بت نحتاج لتمثيل العناوين؟ وما هي العناوين الأدنى والأعلى بالهكسا؟</p>
+            <p><strong>3.</strong> ذاكرة تخزن كلمات 16-bit وتحتاج 8 بت للعنونة. ما هو الحجم الإجمالي بالبايت؟</p>
+            
+            <button class="card-btn" onclick="toggleSolution('solution4')" style="margin-top: 1rem;"><i class="fas fa-eye"></i> إظهار الحل</button>
+            <div id="solution4" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: 8px;">
+                <p><strong>الحل:</strong></p>
+                <ul>
+                    <li><strong>1.</strong> سعة العنونة = 2¹⁶ = <strong>65536 موقع (64 KB)</strong></li>
+                    <li><strong>2.</strong> 32 MB = 32 × 2²⁰ بايت = 33,554,432 بايت. كل كلمة 4 بايت → عدد الكلمات = 8,388,608 = 2²³. إذن نحتاج <strong>23 بت</strong> للعنونة. العنوان الأدنى: 0x000000، الأعلى: 0x7FFFFF (لأن 2²³-1)</li>
+                    <li><strong>3.</strong> 8 بت عنوان → 2⁸ = 256 موقع. كل موقع 16-bit = 2 بايت → الحجم = 256 × 2 = <strong>512 بايت</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- التمرين 5 - من GT1 (تحويلات عددية) -->
+        <div class="chapter-section">
+            <h3><i class="fas fa-exchange-alt"></i> التمرين 5: التحويلات العددية (من GT1)</h3>
+            <p><strong>1.</strong> أعط القيم العشرية للأعداد التالية: (100101011)₂، (A111)₁₆، (333)₈</p>
+            <p><strong>2.</strong> حول العدد 2397 إلى الأساس 2، 8، 16.</p>
+            <p><strong>3.</strong> إذا كان 36₁₀ = 100ₓ، فما قيمة x؟</p>
+            
+            <button class="card-btn" onclick="toggleSolution('solution5')" style="margin-top: 1rem;"><i class="fas fa-eye"></i> إظهار الحل</button>
+            <div id="solution5" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: 8px;">
+                <p><strong>الحل:</strong></p>
+                <ul>
+                    <li><strong>1a.</strong> 100101011₂ = 1×2⁸ + 0×2⁷ + 0×2⁶ + 1×2⁵ + 0×2⁴ + 1×2³ + 0×2² + 1×2¹ + 1×2⁰ = 256 + 32 + 8 + 2 + 1 = <strong>299</strong></li>
+                    <li><strong>1b.</strong> A111₁₆ = 10×16³ + 1×16² + 1×16¹ + 1×16⁰ = 40960 + 256 + 16 + 1 = <strong>41233</strong></li>
+                    <li><strong>1c.</strong> 333₈ = 3×8² + 3×8¹ + 3×8⁰ = 192 + 24 + 3 = <strong>219</strong></li>
+                    <li><strong>2.</strong> 2397₁₀ = <strong>100101011101₂</strong> = <strong>4535₈</strong> = <strong>95D₁₆</strong></li>
+                    <li><strong>3.</strong> 36₁₀ = 100ₓ يعني 1×x² + 0×x + 0 = 36 → x² = 36 → <strong>x = 6</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- أزرار التنقل بين الفصول -->
+        <div class="nav-buttons">
+            <a href="index.html" class="nav-btn prev"><i class="fas fa-arrow-right"></i> العودة للرئيسية</a>
+            <a href="chapter2.html" class="nav-btn next">الفصل الثاني: البنية الداخلية للمعالج <i class="fas fa-arrow-left"></i></a>
+        </div>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-microchip"></i> هندسة الحواسيب</h3>
+                <p>ملخص شامل لمادة هندسة الحواسيب - Computer Architecture<br>إعداد بناءً على المحتوى التعليمي الأكاديمي</p>
+            </div>
+            <div class="footer-section">
+                <h4>الفصول المتاحة</h4>
+                <ul>
+                    <li><a href="chapter1.html">التنظيم العام للحاسوب</a></li>
+                    <li><a href="chapter2.html">البنية الداخلية للمعالج</a></li>
+                    <li><a href="chapter3.html">دراسة حالة: MIPS R3000</a></li>
+                    <li><a href="chapter4.html">معالجات 32 و 64 بت</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>ملخص هندسة الحاسوب | Computer Architecture Summary</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleSolution(id) {
+            const solution = document.getElementById(id);
+            const btn = event.currentTarget;
+            if (solution.style.display === 'none' || solution.style.display === '') {
+                solution.style.display = 'block';
+                btn.innerHTML = '<i class="fas fa-eye-slash"></i> إخفاء الحل';
+            } else {
+                solution.style.display = 'none';
+                btn.innerHTML = '<i class="fas fa-eye"></i> إظهار الحل';
+            }
+        }
+    </script>
+</body>
+</html>

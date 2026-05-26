@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفصل الثالث | دراسة حالة MIPS R3000 - هندسة الحواسيب</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- شريط التنقل العلوي -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-microchip"></i>
+                <span>ملخص هندسة الحواسيب</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                <a href="chapter1.html"><i class="fas fa-desktop"></i> الفصل 1</a>
+                <a href="chapter2.html"><i class="fas fa-microchip"></i> الفصل 2</a>
+                <a href="chapter3.html" class="active"><i class="fas fa-chart-line"></i> الفصل 3</a>
+                <a href="chapter4.html"><i class="fas fa-tachometer-alt"></i> الفصل 4</a>
+                <button id="themeToggle" class="theme-btn"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- رأس الفصل -->
+    <header class="chapter-hero">
+        <h1>الفصل الثالث: دراسة حالة MIPS R3000</h1>
+        <p>Case Study: MIPS R3000 Processor</p>
+        <p>معمارية MIPS، المسجلات، التعليمات، البرمجة بلغة التجميع، والمقاطعات</p>
+    </header>
+
+    <!-- محتوى الفصل -->
+    <main class="chapter-content">
+        <!-- جدول المصطلحات -->
+        <div class="chapter-section">
+            <h2><i class="fas fa-language"></i> المصطلحات الأساسية | Key Terms</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>المصطلح (العربية)</th><th>المصطلح (English)</th><th>الشرح</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>معالج MIPS</td><td>MIPS Processor</td><td>Microprocessor without Interlocked Pipeline Stages، معمارية RISC شهيرة</td></tr>
+                        <tr><td>مسجل R0</td><td>Register R0</td><td>مسجل خاص قيمته دائماً 0، لا تتغير بالكتابة</td></tr>
+                        <tr><td>HI / LO</td><td>HI / LO Registers</td><td>مسجلان لتخزين نتيجة الضرب (64 بت) أو القسمة (خارج وباقٍ)</td></tr>
+                        <tr><td>تنسيق R</td><td>R-Format</td><td>للتعليمات التي تستخدم مسجلات فقط (عمليات حسابية/منطقية)</td></tr>
+                        <tr><td>تنسيق I</td><td>I-Format</td><td>للتعليمات ذات القيم الفورية أو نقل البيانات</td></tr>
+                        <tr><td>تنسيق J</td><td>J-Format</td><td>للقفزات غير المشروطة</td></tr>
+                        <tr><td>استدعاء النظام</td><td>Syscall</td><td>طلب خدمة من نظام التشغيل (إدخال/إخراج)</td></tr>
+                        <tr><td>المكدس</td><td>Stack</td><td>منطقة ذاكرة تنمو باتجاه العناوين المتناقصة (LIFO)</td></tr>
+                        <tr><td>المقاطعة</td><td>Interrupt</td><td>حدث خارجي يوقف تنفيذ البرنامج الحالي</td></tr>
+                        <tr><td>استثناء</td><td>Exception</td><td>خطأ برمجي يمنع تنفيذ التعليمية الحالية</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 1. مقدمة عن MIPS -->
+        <div class="chapter-section">
+            <h2><i class="fas fa-info-circle"></i> 1. مقدمة عن معالج MIPS R3000</h2>
+            <p><strong>MIPS (Microprocessor without Interlocked Pipeline Stages)</strong> هو معمارية RISC تم تطويرها بواسطة MIPS Computer Systems Inc. يعتبر معالج MIPS R3000 (الجيل الثاني) معالجاً صناعياً صمم في الثمانينات واستخدم حتى بداية الألفينات (مثل PlayStation 2).</p>
+            <div class="info-card">
+                <i class="fas fa-microchip"></i>
+                <strong>خصائص MIPS R3000:</strong>
+                <ul>
+                    <li>معالج RISC 32 بت (مسجلات ونقل بيانات 32 بت)</li>
+                    <li>57 تعليمة مقسمة إلى 4 فئات</li>
+                    <li>تعليمات بطول ثابت 32 بت</li>
+                    <li>3 تنسيقات للتعليمات: R، I، J</li>
+                    <li>وحدة العنونة: البايت</li>
+                    <li>تنسيق Little Endian (البايت الأقل أهمية في العنوان الأصغر)</li>
+                    <li>العناوين المحسوبة من البرنامج ترسل للذاكرة دون ترجمة (بدون ذاكرة افتراضية)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 2. المسجلات -->
+        <div class="chapter-section">
+            <h2><i class="fas fa-database"></i> 2. المسجلات في MIPS R3000 | Registers</h2>
+            <p>معالج MIPS R3000 يحتوي على <strong>32 مسجلاً للأغراض العامة</strong> (32 بت لكل منها)، بالإضافة إلى مسجلات خاصة:</p>
+            
+            <h3>المسجلات العامة (General Purpose Registers - R0 إلى R31):</h3>
+            <ul>
+                <li><strong>R0 ($zero):</strong> مسجل خاص، قراءته تعطي 0 دائماً، الكتابة فيه لا تؤثر</li>
+                <li><strong>R31 ($ra):</strong> مسجل عنوان العودة (Return Address)، يستخدم في استدعاء الدوال</li>
+                <li><strong>R29 ($sp):</strong> مؤشر المكدس (Stack Pointer)</li>
+                <li><strong>R2 ($v0):</strong> مسجل القيمة المرجعة من الدوال أو رقم استدعاء النظام</li>
+                <li><strong>R4-R7 ($a0-$a3):</strong> مسجلات تمرير المعاملات للدوال</li>
+            </ul>
+            
+            <h3>المسجلات الخاصة:</h3>
+            <ul>
+                <li><strong>PC (Program Counter):</strong> يحوي عنوان التعليمية التالية</li>
+                <li><strong>HI & LO:</strong> يخزنان نتيجة عملية الضرب (64 بت) أو ناتج القسمة (خارج وباقٍ)</li>
+                <li><strong>SR (Status Register):</strong> يحدد وضع المعالج (مستخدم/مشرف) ويخفي المقاطعات</li>
+                <li><strong>CR (Cause Register):</strong> يحدد سبب الاستثناء أو المقاطعة</li>
+                <li><strong>EPC (Exception PC):</strong> يحوي عنوان العودة عند المقاطعة أو عنوان التعليمية الخاطئة عند الاستثناء</li>
+            </ul>
+        </div>
+
+        <!-- 3. تنسيقات التعليمات -->
+        <div class="chapter-section">
+            <h2><i class="fas fa-code"></i> 3. تنسيقات التعليمات | Instruction Formats</h2>
+            <p>جميع تعليمات MIPS طولها <strong>32 بت</strong> وتأتي بثلاثة تنسيقات:</p>
+            
+            <h3>تنسيق R (Register Format)</h3>
+            <div class="code-block">
+                <pre>| op (6 bits) | rs (5) | rt (5) | rd (5) | shamt (5) | funct (6) |</pre>
+            </div>
+            <ul>
+                <li><strong>op:</strong> كود العملية (للتنسيق R يكون 000000)</li>
+                <li><strong>rs, rt:</strong> مسجلات المصدر</li>
+                <li><strong>rd:</strong> مسجل الوجهة</li>
+                <li><strong>shamt:</strong> مقدار الإزاحة (لعمليات shift)</li>
+                <li><strong>funct:</strong> يحدد العملية (add, sub, and, or...)</li>
+            </ul>
+            
+            <h3>تنسيق I (Immediate Format)</h3>
+            <div class="code-block">
+                <pre>| op (6 bits) | rs (5) | rt (5) | immediate (16) |</pre>
+            </div>
+            <ul>
+                <li>يستخدم للتعليمات ذات القيم الفورية (addi, lw, sw, beq, bne...)</li>
+                <li><strong>immediate:</strong> قيمة فورية (16 بت) أو إزاحة</li>
+            </ul>
+            
+            <h3>تنسيق J (Jump Format)</h3>
+            <div class="code-block">
+                <pre>| op (6 bits) | address (26) |</pre>
+            </div>
+            <ul>
+                <li>يستخدم للقفزات غير المشروطة (j, jal)</li>
+                <li><strong>address:</strong> عنوان القفزة (26 بت)</li>
+            </ul>
+        </div>
+
+        <!-- 4. التعليمات الأساسية -->
+        <div class="chapter-section">
+            <h2><i class="fas fa-list-ol"></i> 4. التعليمات الأساسية في MIPS | Basic Instructions</h2>
+            
+            <h3>أ. التعليمات الحسابية (Arithmetic Instructions)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>التعليمة</th><th>الصيغة</th><th>المعنى</th></tr></thead>
+                    <tbody>
+                        <tr><td>add</td><td>add \$rd, \$rs, \$rt</td><td>rd = rs + rt (مع كشف الفائض)</td></tr>
+                        <tr><td>addu</td><td>addu \$rd, \$rs, \$rt</td><td>rd = rs + rt (بدون كشف الفائض)</td></tr>
+                        <tr><td>sub</td><td>sub \$rd, \$rs, \$rt</td><td>rd = rs - rt</td></tr>
+                        <tr><td>addi</td><td>addi \$rt, \$rs, imm</td><td>rt = rs + imm</td></tr>
+                        <tr><td>mult</td><td>mult \$rs, \$rt</td><td>HI,LO = rs × rt (64 بت)</td></tr>
+                        <tr><td>div</td><td>div \$rs, \$rt</td><td>LO = rs/rt, HI = rs%rt</td></tr>
+                        <tr><td>mfhi</td><td>mfhi \$rd</td><td>rd = HI</td></tr>
+                        <tr><td>mflo</td><td>mflo \$rd</td><td>rd = LO</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>ب. التعليمات المنطقية (Logical Instructions)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>التعليمة</th><th>الصيغة</th><th>المعنى</th></tr></thead>
+                    <tbody>
+                        <tr><td>and</td><td>and \$rd, \$rs, \$rt</td><td>rd = rs AND rt (bitwise)</td></tr>
+                        <tr><td>or</td><td>or \$rd, \$rs, \$rt</td><td>rd = rs OR rt (bitwise)</td></tr>
+                        <tr><td>nor</td><td>nor \$rd, \$rs, \$rt</td><td>rd = NOT(rs OR rt)</td></tr>
+                        <tr><td>sll</td><td>sll \$rd, \$rt, shamt</td><td>rd = rt << shamt (إزاحة يسار)</td></tr>
+                        <tr><td>srl</td><td>srl \$rd, \$rt, shamt</td><td>rd = rt >> shamt (إزاحة يمين)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>ج. تعليمات نقل البيانات (Data Transfer)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>التعليمة</th><th>الصيغة</th><th>المعنى</th></tr></thead>
+                    <tbody>
+                        <tr><td>lw</td><td>lw \$rt, offset(\$rs)</td><td>rt = M[rs + offset] (تحميل كلمة 32 بت)</td></tr>
+                        <tr><td>sw</td><td>sw \$rt, offset(\$rs)</td><td>M[rs + offset] = rt (تخزين كلمة)</td></tr>
+                        <tr><td>li</td><td>li \$rt, imm</td><td>rt = imm (تعليمة وهمية)</td></tr>
+                        <tr><td>la</td><td>la \$rt, label</td><td>rt = عنوان label (تعليمة وهمية)</td></tr>
+                        <tr><td>move</td><td>move \$rd, \$rs</td><td>rd = rs (تعليمة وهمية)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>د. تعليمات القفز والتحكم (Branch & Jump)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>التعليمة</th><th>الصيغة</th><th>المعنى</th></tr></thead>
+                    <tbody>
+                        <tr><td>beq</td><td>beq \$rs, \$rt, label</td><td>if (rs == rt) goto label</td></tr>
+                        <tr><td>bne</td><td>bne \$rs, \$rt, label</td><td>if (rs != rt) goto label</td></tr>
+                        <tr><td>j</td><td>j label</td><td>goto label (قفزة غير مشروطة)</td></tr>
+                        <tr><td>jal</td><td>jal label</td><td>R31 = PC+4; goto label (استدعاء دالة)</td></tr>
+                        <tr><td>jr</td><td>jr \$rs</td><td>goto rs (العودة من دالة)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 5. استدعاءات النظام (Syscalls) -->
+        <div class="chapter-section">
+            <h2><i class="fas fa-print"></i> 5. استدعاءات النظام | System Calls</h2>
+            <p>لاستخدام خدمات نظام التشغيل (الإدخال/الإخراج)، نستخدم تعليمة <strong>syscall</strong>. يوضع رقم الخدمة في <strong>$v0</strong> والمعاملات في <strong>$a0, $a1</strong>.</p>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>الخدمة</th><th>$v0</th><th>المعاملات</th><th>القيمة المرجعة</th></tr></thead>
+                    <tbody>
+                        <tr><td>print_int</td><td>1</td><td>$a0 = العدد</td><td>-</td></tr>
+                        <tr><td>print_string</td><td>4</td><td>$a0 = عنوان النص</td><td>-</td></tr>
+                        <tr><td>read_int</td><td>5</td><td>-</td><td>$v0 = العدد المقروء</td></tr>
+                        <tr><td>read_string</td><td>8</td><td>$a0 = buffer, $a1 = الطول</td><td>-</td></tr>
+                        <tr><td>exit</td><td>10</td><td>-</td><td>-</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="code-block">
+                <pre># مثال: طباعة "Hello World"
+.data
+str: .asciiz "Hello World\n"
+.text
+li $v0, 4
+la $a0, str
+syscall
+
+# مثال: قراءة عدد من لوحة المفاتيح
+li $v0, 5
+syscall
+# العدد المقروء موجود الآن في $v0</pre>
+            </div>
+        </div>
+
+        <!-- 6. المكدس والدوال -->
+        <div class="chapter-section">
+            <h2><i class="fas fa-layer-group"></i> 6. المكدس والدوال | Stack & Functions</h2>
+            <p><strong>المكدس (Stack)</strong> هو منطقة ذاكرة تنمو باتجاه العناوين المتناقصة (ينمو للأسفل). يستخدم لتخزين البيانات المؤقتة وعناوين العودة للدوال.</p>
+            <ul>
+                <li><strong>$sp (Stack Pointer):</strong> مؤشر المكدس، يشير إلى آخر عنصر في المكدس</li>
+                <li><strong>دفع (Push):</strong> subu $sp, $sp, 4 ثم sw $t0, ($sp)</li>
+                <li><strong>سحب (Pop):</strong> lw $t0, ($sp) ثم addu $sp, $sp, 4</li>
+            </ul>
+            
+            <div class="code-block">
+                <pre># مثال: استدعاء دالة
+jal my_function   # استدعاء الدالة (يحفظ عنوان العودة في $ra)
+...
+my_function:
+    subu $sp, $sp, 8    # حجز مكان في المكدس
+    sw $ra, 4($sp)      # حفظ عنوان العودة
+    sw $s0, 0($sp)      # حفظ مسجل
+    # ... جسم الدالة ...
+    lw $s0, 0($sp)      # استعادة المسجل
+    lw $ra, 4($sp)      # استعادة عنوان العودة
+    addu $sp, $sp, 8    # تحرير المكدس
+    jr $ra              # العودة للدالة الرئيسية</pre>
+            </div>
+        </div>
+
+        <!-- 7. المقاطعات والاستثناءات -->
+        <div class="chapter-section">
+            <h2><i class="fas fa-exclamation-triangle"></i> 7. المقاطعات والاستثناءات | Interrupts & Exceptions</h2>
+            <p><strong>المقاطعات (Interrupts):</strong> أحداث غير متزامنة من الأجهزة الخارجية (مثل الضغط على مفتاح).</p>
+            <p><strong>الاستثناءات (Exceptions):</strong> أخطاء برمجية تمنع تنفيذ التعليمية الحالية (مثل فائض، عنوان غير قانوني).</p>
+            
+            <h3>أنواع الاستثناءات في MIPS R3000:</h3>
+            <ul>
+                <li><strong>ADEL:</strong> قراءة عنوان غير قانوني</li>
+                <li><strong>ADES:</strong> كتابة عنوان غير قانوني</li>
+                <li><strong>OVF:</strong> فائض في العملية الحسابية</li>
+                <li><strong>RI:</strong> كود عملية غير معروف</li>
+                <li><strong>CPU:</strong> محاولة تنفيذ تعليمة مميزة في وضع المستخدم</li>
+            </ul>
+            
+            <div class="info-card">
+                <i class="fas fa-lightbulb"></i>
+                <strong>ملاحظة:</strong> عند حدوث استثناء، يقوم المعالج بحفظ عنوان التعليمية المخالفة في EPC، ونوع الاستثناء في CR، ثم يقفز إلى المعالج (Handler) في العنوان 0x80000080.
+            </div>
+        </div>
+
+        <!-- قسم التمارين -->
+        <div class="exercises-section" style="margin: 3rem 0;">
+            <h2 style="color: var(--primary-color); border-bottom: 2px solid var(--primary-color); padding-bottom: 0.5rem;"><i class="fas fa-tasks"></i> تمارين الفصل الثالث - MIPS Assembly</h2>
+        </div>
+
+        <!-- التمرين 1 - Hello World من TP1 -->
+        <div class="chapter-section">
+            <h3><i class="fas fa-heart"></i> التمرين 1: برنامج Hello World (من TP1)</h3>
+            <p>اكتب برنامج MIPS يطبع "Hello World" ثم يخرج من البرنامج.</p>
+            
+            <button class="card-btn" onclick="toggleSolution('solution1')" style="margin-top: 1rem;"><i class="fas fa-eye"></i> إظهار الحل</button>
+            <div id="solution1" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: 8px;">
+                <div class="code-block">
+                    <pre>.data
+message: .asciiz "Hello World\n"
+
+.text
+main:
+    li $v0, 4
+    la $a0, message
+    syscall
+    
+    li $v0, 10
+    syscall</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- التمرين 2 - تبديل محتويات مسجلين من TP1 -->
+        <div class="chapter-section">
+            <h3><i class="fas fa-exchange-alt"></i> التمرين 2: تبديل محتويات مسجلين (من TP1)</h3>
+            <p>اكتب برنامج MIPS يتبادل محتويات مسجلين (مثلاً $t0 و $t1) باستخدام مسجل ثالث مؤقت.</p>
+            
+            <button class="card-btn" onclick="toggleSolution('solution2')" style="margin-top: 1rem;"><i class="fas fa-eye"></i> إظهار الحل</button>
+            <div id="solution2" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: 8px;">
+                <div class="code-block">
+                    <pre># برنامج لتبديل محتويات $t0 و $t1
+.text
+main:
+    li $t0, 10        # وضع قيمة 10 في $t0
+    li $t1, 20        # وضع قيمة 20 في $t1
+    
+    move $t2, $t0     # $t2 = $t0 (حفظ قيمة $t0 مؤقتاً)
+    move $t0, $t1     # $t0 = $t1
+    move $t1, $t2     # $t1 = $t2 (القيمة الأصلية لـ $t0)
+    
+    # الآن $t0 = 20, $t1 = 10
+    li $v0, 10
+    syscall</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- التمرين 3 - F = Ax² + B/C من Lab3 و Tp2 -->
+        <div class="chapter-section">
+            <h3><i class="fas fa-calculator"></i> التمرين 3: حساب F = Ax² + B/C (من Lab3/Tp2)</h3>
+            <p>اكتب برنامج MIPS يحسب F = A×x² + B/C، حيث: x=4, A=2, B=6, C=3.</p>
+            <p><strong>ملاحظة:</strong> استخدم <code>mult</code> ثم <code>mflo</code> للضرب، و <code>div</code> ثم <code>mflo</code> للقسمة.</p>
+            
+            <button class="card-btn" onclick="toggleSolution('solution3')" style="margin-top: 1rem;"><i class="fas fa-eye"></i> إظهار الحل</button>
+            <div id="solution3" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: 8px;">
+                <div class="code-block">
+                    <pre>.data
+result_msg: .asciiz "F = "
+
+.text
+main:
+    li $t0, 4      # x = 4
+    li $t1, 2      # A = 2
+    li $t2, 6      # B = 6
+    li $t3, 3      # C = 3
+    
+    # حساب x²
+    mult $t0, $t0  # x * x
+    mflo $t4       # $t4 = x²
+    
+    # حساب A * x²
+    mult $t1, $t4  # A * x²
+    mflo $t5       # $t5 = A*x²
+    
+    # حساب B / C
+    div $t2, $t3   # B / C
+    mflo $t6       # $t6 = B/C
+    
+    # حساب F = A*x² + B/C
+    add $t7, $t5, $t6  # $t7 = F
+    
+    # طباعة النتيجة
+    li $v0, 4
+    la $a0, result_msg
+    syscall
+    
+    li $v0, 1
+    move $a0, $t7
+    syscall
+    
+    li $v0, 10
+    syscall</pre>
+                </div>
+                <p><strong>النتيجة:</strong> F = 2×16 + 6/3 = 32 + 2 = 34</p>
+            </div>
+        </div>
+
+        <!-- التمرين 4 - جمع متكرر من Lab3 -->
+        <div class="chapter-section">
+            <h3><i class="fas fa-plus-circle"></i> التمرين 4: جمع متكرر حتى الصفر (من Lab3)</h3>
+            <p>اكتب برنامج يقرأ أعداداً من لوحة المفاتيح ويجمعها، ويتوقف عندما يدخل المستخدم 0، ثم يطبع المجموع.</p>
+            
+            <button class="card-btn" onclick="toggleSolution('solution4')" style="margin-top: 1rem;"><i class="fas fa-eye"></i> إظهار الحل</button>
+            <div id="solution4" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: 8px;">
+                <div class="code-block">
+                    <pre>.data
+sum_msg: .asciiz "Sum = "
+.text
+main:
+    li $t0, 0          # المجموع = 0
+    
+loop:
+    li $v0, 5          # قراءة عدد
+    syscall
+    move $t1, $v0      # $t1 = العدد المقروء
+    
+    beq $t1, $zero, end_loop  # إذا كان العدد 0، اخرج
+    
+    add $t0, $t0, $t1  # المجموع = المجموع + العدد
+    j loop             # كرر
+    
+end_loop:
+    li $v0, 4
+    la $a0, sum_msg
+    syscall
+    
+    li $v0, 1
+    move $a0, $t0
+    syscall
+    
+    li $v0, 10
+    syscall</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- التمرين 5 - حساب X^n من Lab3 -->
+        <div class="chapter-section">
+            <h3><i class="fas fa-power-off"></i> التمرين 5: حساب X^n (من Lab3)</h3>
+            <p>اكتب برنامج MIPS يقرأ قيمة X و n من لوحة المفاتيح، ثم يحسب ويعرض X^n.</p>
+            
+            <button class="card-btn" onclick="toggleSolution('solution5')" style="margin-top: 1rem;"><i class="fas fa-eye"></i> إظهار الحل</button>
+            <div id="solution5" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: 8px;">
+                <div class="code-block">
+                    <pre>.data
+msg_x: .asciiz "Enter X: "
+msg_n: .asciiz "Enter n: "
+msg_result: .asciiz "X^n = "
+
+.text
+main:
+    # قراءة X
+    li $v0, 4
+    la $a0, msg_x
+    syscall
+    li $v0, 5
+    syscall
+    move $t0, $v0      # $t0 = X
+    
+    # قراءة n
+    li $v0, 4
+    la $a0, msg_n
+    syscall
+    li $v0, 5
+    syscall
+    move $t1, $v0      # $t1 = n
+    
+    li $t2, 1          # النتيجة = 1
+    
+loop:
+    beq $t1, $zero, end_loop
+    mult $t2, $t0
+    mflo $t2
+    sub $t1, $t1, 1
+    j loop
+    
+end_loop:
+    li $v0, 4
+    la $a0, msg_result
+    syscall
+    
+    li $v0, 1
+    move $a0, $t2
+    syscall
+    
+    li $v0, 10
+    syscall</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- التمرين 6 - Min و Max من 3 أرقام من Lab3/Tp2 -->
+        <div class="chapter-section">
+            <h3><i class="fas fa-chart-line"></i> التمرين 6: إيجاد Min و Max من 3 أرقام (من Lab3/Tp2)</h3>
+            <p>اكتب برنامج MIPS يقرأ 3 أرقام من لوحة المفاتيح، ثم يعرض الأصغر والأكبر.</p>
+            
+            <button class="card-btn" onclick="toggleSolution('solution6')" style="margin-top: 1rem;"><i class="fas fa-eye"></i> إظهار الحل</button>
+            <div id="solution6" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: 8px;">
+                <div class="code-block">
+                    <pre>.data
+msg_min: .asciiz "Minimum = "
+msg_max: .asciiz "\nMaximum = "
+
+.text
+main:
+    # قراءة 3 أرقام
+    li $v0, 5
+    syscall
+    move $t0, $v0      # num1
+    li $v0, 5
+    syscall
+    move $t1, $v0      # num2
+    li $v0, 5
+    syscall
+    move $t2, $v0      # num3
+    
+    # إيجاد min
+    move $t3, $t0      # min = num1
+    ble $t1, $t3, check_min2
+    move $t3, $t1
+check_min2:
+    ble $t2, $t3, min_done
+    move $t3, $t2
+min_done:
+    
+    # إيجاد max
+    move $t4, $t0      # max = num1
+    bge $t1, $t4, check_max2
+    move $t4, $t1
+check_max2:
+    bge $t2, $t4, max_done
+    move $t4, $t2
+max_done:
+    
+    # طباعة min
+    li $v0, 4
+    la $a0, msg_min
+    syscall
+    li $v0, 1
+    move $a0, $t3
+    syscall
+    
+    # طباعة max
+    li $v0, 4
+    la $a0, msg_max
+    syscall
+    li $v0, 1
+    move $a0, $t4
+    syscall
+    
+    li $v0, 10
+    syscall</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- أزرار التنقل بين الفصول -->
+        <div class="nav-buttons">
+            <a href="chapter2.html" class="nav-btn prev"><i class="fas fa-arrow-right"></i> الفصل الثاني: البنية الداخلية للمعالج</a>
+            <a href="chapter4.html" class="nav-btn next">الفصل الرابع: معالجات 32 و 64 بت <i class="fas fa-arrow-left"></i></a>
+        </div>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-microchip"></i> هندسة الحواسيب</h3>
+                <p>ملخص شامل لمادة هندسة الحواسيب - Computer Architecture<br>إعداد بناءً على المحتوى التعليمي الأكاديمي</p>
+            </div>
+            <div class="footer-section">
+                <h4>الفصول المتاحة</h4>
+                <ul>
+                    <li><a href="chapter1.html">التنظيم العام للحاسوب</a></li>
+                    <li><a href="chapter2.html">البنية الداخلية للمعالج</a></li>
+                    <li><a href="chapter3.html">دراسة حالة: MIPS R3000</a></li>
+                    <li><a href="chapter4.html">معالجات 32 و 64 بت</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>ملخص هندسة الحاسوب | Computer Architecture Summary</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleSolution(id) {
+            const solution = document.getElementById(id);
+            const btn = event.currentTarget;
+            if (solution.style.display === 'none' || solution.style.display === '') {
+                solution.style.display = 'block';
+                btn.innerHTML = '<i class="fas fa-eye-slash"></i> إخفاء الحل';
+            } else {
+                solution.style.display = 'none';
+                btn.innerHTML = '<i class="fas fa-eye"></i> إظهار الحل';
+            }
+        }
+    </script>
+</body>
+</html>
